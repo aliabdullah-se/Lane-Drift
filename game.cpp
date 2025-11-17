@@ -1643,6 +1643,7 @@ int settings()
         float volMusic = bgmusic.getVolume();
         float volSound = bgcar.getVolume();
 
+        // Each volume point corresponds to three pixels on the 300-pixel track.
         barMusicFill.setSize(Vector2f(300 * (volMusic / 100.f), 20));
         barSoundFill.setSize(Vector2f(300 * (volSound / 100.f), 20));
 
