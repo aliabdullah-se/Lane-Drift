@@ -1750,6 +1750,8 @@ int settings()
 
 void resizeBg(Sprite &sprite)
 {
+    // The caller must attach a texture with nonzero dimensions before computing either scale
+    // factor.
     Vector2u texSize = sprite.getTexture()->getSize();
     Vector2u winSize = window.getSize();
 
