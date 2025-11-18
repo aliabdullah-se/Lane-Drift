@@ -1565,6 +1565,8 @@ void startCountdown()
         window.draw(road1);
         window.draw(road2);
         window.draw(Plcar1);
+        // Drawing the second driver only in versus mode keeps an old sprite out of a solo
+        // countdown.
         if (gametype == 1)
         {
             window.draw(Plcar2);
