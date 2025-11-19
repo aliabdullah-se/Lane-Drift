@@ -1527,6 +1527,7 @@ void startCountdown()
     countText.setPosition(window.getSize().x / 2 - 50, window.getSize().y / 2 - 100);
 
     Clock clock;
+    // Reserve the fourth second for GO after three one-second number displays.
     while (clock.getElapsedTime().asSeconds() < 4.0f)
     {
         Event e;
