@@ -1427,6 +1427,7 @@ int drawGameOver(int score, int clockscore)
 
 int drawWinner(int playerNum)
 {
+    // Player numbers start at one and also select the matching yellow or blue car color.
     string winMsg = (playerNum == 1) ? "PLAYER 1 WINS!" : "PLAYER 2 WINS!";
     Color winColor = (playerNum == 1) ? Color::Yellow : Color::Cyan;
 
