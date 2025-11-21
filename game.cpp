@@ -1400,6 +1400,8 @@ int drawGameOver(int score, int clockscore)
                 }
             }
 
+            // Keyboard shortcuts return the same codes as the buttons so the caller handles
+            // both replay paths.
             if (event.type == Event::KeyPressed)
             {
                 if (event.key.code == Keyboard::R)
