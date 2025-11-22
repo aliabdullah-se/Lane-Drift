@@ -1306,6 +1306,7 @@ int loader(Sprite enemies[])
     save >> speed;
     save >> enemySpeed;
     save >> gap;
+    // Solo saves end with a score after the movement values. A two-player save ends at gap.
     if (loadGametype == 0)
     {
         int savedScore;
