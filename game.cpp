@@ -1248,6 +1248,7 @@ void speedupdater(Clock &speedupdater)
 void game_save(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap, int score)
 {
     ofstream gamesave;
+    // Opening the output replaces the previous save. Both modes share one resume slot.
     gamesave.open("savedgame.txt");
     gamesave << gametype << "\n";
     gamesave << map_no << "\n";
