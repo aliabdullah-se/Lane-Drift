@@ -1234,6 +1234,8 @@ void speedupdater(Clock &speedupdater)
     // discards excess elapsed time instead of applying a burst of increases.
     if (seconds >= 1)
     {
+        // The speed checks precede the increments, so the final step can slightly exceed a
+        // threshold.
         if (speed <= 12)
             speed += 0.05;
         if (enemySpeed <= 14)
