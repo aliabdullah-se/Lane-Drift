@@ -1216,6 +1216,8 @@ int highscores(int cscore)
     sorter(top5);
     scoreread.close();
     ofstream scorewrite;
+    // Rewrite all five ranks together. Appending would leave old entries at the front of the
+    // next read.
     scorewrite.open("highscores.txt");
     for (int j = 0; j < 5; j++)
     {
