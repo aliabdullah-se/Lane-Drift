@@ -1173,6 +1173,8 @@ void sorter(int arr[5])
 {
     for (int i = 0; i < 5; i++)
     {
+        // Each exchange promotes a larger score to i. The rank is settled after the inner loop
+        // finishes.
         for (int j = i + 1; j < 5; j++)
         {
             if (arr[i] < arr[j])
