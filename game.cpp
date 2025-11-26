@@ -1189,6 +1189,7 @@ int highscores(int cscore)
 {
     bool changes = 0;
     int Tscore = score + cscore;
+    // Start missing ranks at zero so a short file still supplies five sortable values.
     int top5[5] = {0};
     ifstream scoreread;
     scoreread.open("highscores.txt");
