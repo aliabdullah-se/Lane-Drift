@@ -1109,6 +1109,7 @@ int scorewindow()
             highscores(0);
     }
     fin.close();
+    // Reopen from the beginning because the earlier pass may have rewritten the leaderboard.
     ifstream file("highscores.txt");
     for (int i = 0; i < 5; i++)
     {
