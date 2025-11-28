@@ -1100,6 +1100,8 @@ int scorewindow()
     else if (fin)
     {
         int s[5], i = 0;
+        // EOF can be detected on a later read. A trailing newline can cause an extra iteration
+        // here.
         while (!fin.eof())
         {
             fin >> s[i];
