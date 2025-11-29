@@ -1006,6 +1006,8 @@ void Loading()
                 window.close();
         }
 
+        // This bar measures elapsed splash time. Asset loading has no effect on the fill
+        // fraction.
         float progress = clock.getElapsedTime().asSeconds() / duration;
         if (progress > 1.f)
             progress = 1.f;
