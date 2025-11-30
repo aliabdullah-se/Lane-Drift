@@ -872,6 +872,8 @@ int pause(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap, int
                 if (backBtn.getGlobalBounds().contains(mouse))
                 {
                     click.play();
+                    // Save before restoring default speeds. The solo caller also writes a
+                    // snapshot on return code 2.
                     game_save(enemies, oldspeed, oldenemyspeed, oldgap);
                     playerSpeed = 5.f;
                     speed = 5.f;
