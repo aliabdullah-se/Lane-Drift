@@ -882,6 +882,7 @@ int pause(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap, int
             }
         }
 
+        // Refresh hover every frame, even when no mouse button event arrived.
         Vector2f mouse(Mouse::getPosition(window));
         if (resumeBtn.getGlobalBounds().contains(mouse))
             resumeBtn.setFillColor(hover);
