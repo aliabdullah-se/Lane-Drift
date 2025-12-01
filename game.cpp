@@ -809,6 +809,8 @@ int player2(bool flag, Sprite enemies[], const int ENEMY_COUNT)
 
 int pause(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap, int score)
 {
+    // The pause menu runs its own event loop. Its return code tells the race whether to
+    // continue or leave.
     playerSpeed = 0.f;
     speed = 0.f;
     enemySpeed = 0.f;
