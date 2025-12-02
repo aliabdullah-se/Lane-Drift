@@ -755,6 +755,8 @@ int player2(bool flag, Sprite enemies[], const int ENEMY_COUNT)
                 crash.play();
                 bgcar.stop();
                 sleep(seconds(1));
+                // drawWinner expects the survivor's number. A crash by the yellow car awards
+                // the race to player two.
                 int choice = drawWinner(2);
                 // reseting the speeds
                 speed = 05.f;
