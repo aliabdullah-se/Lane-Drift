@@ -660,6 +660,7 @@ int player2(bool flag, Sprite enemies[], const int ENEMY_COUNT)
         Vector2f oldpos1 = Plcar1.getPosition();
         Vector2f oldpos2 = Plcar2.getPosition();
 
+        // Separate key groups let both drivers steer in one frame before the contact check.
         if (Keyboard::isKeyPressed(Keyboard::A))
             Plcar1.move(-playerSpeed, 0.f);
         if (Keyboard::isKeyPressed(Keyboard::D))
