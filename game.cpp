@@ -627,6 +627,8 @@ int player2(bool flag, Sprite enemies[], const int ENEMY_COUNT)
         if (isloaded)
             enemies[i].setPosition(500, -500);
     }
+    // The first two-player difficulty check includes countdown time because this clock starts
+    // before GO.
     Clock forspeed;
     startCountdown();
     while (window.isOpen())
