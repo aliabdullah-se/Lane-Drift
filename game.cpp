@@ -610,6 +610,8 @@ int player2(bool flag, Sprite enemies[], const int ENEMY_COUNT)
     window.setVerticalSyncEnabled(true);
     road1.setPosition(0, 0);
     road2.setPosition(0, -768);
+    // A fresh race starts the drivers side by side. Loading preserves positions but reapplies
+    // sprite scales.
     if (isloaded)
         Plcar1.setPosition(490, 570);
     Plcar1.setScale(0.20f, 0.20f);
