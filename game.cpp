@@ -565,6 +565,7 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
         for (int i = 0; i < ENEMY_COUNT; i++)
             window.draw(enemies[i]);
         window.draw(Plcar1);
+        // Draw the score panel last so passing traffic cannot obscure its text.
         window.draw(scorebox);
         window.draw(boxlabel);
         window.draw(numscore);
