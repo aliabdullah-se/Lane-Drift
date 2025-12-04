@@ -541,6 +541,7 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
                 bgcar.stop();
                 sleep(seconds(1));
                 bgmusic.play();
+                // Record the completed run before clearing the banked score for another game.
                 highscores(clockscore);
                 isloaded = 1;
                 int choice = drawGameOver(score, clockscore);
