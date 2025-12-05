@@ -500,6 +500,8 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
                 float highestY = window.getSize().y;
                 for (int j = 0; j < ENEMY_COUNT; j++)
                 {
+                    // Exclude the recycled car so its off-screen position cannot determine its
+                    // next spawn point.
                     if (i != j)
                     {
                         if (enemies[j].getPosition().y < highestY)
