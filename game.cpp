@@ -495,6 +495,7 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
 
             if (enemies[i].getPosition().y > window.getSize().y)
             {
+                // Five lane centers run from 419.5 through 817.5 in steps of 99.5.
                 float randomX = (((rand() % 5) + 1) * 99.5f) + 320;
 
                 float highestY = window.getSize().y;
