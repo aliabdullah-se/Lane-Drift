@@ -475,6 +475,7 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
         if (Keyboard::isKeyPressed(Keyboard::Down))
             Plcar1.move(0.f, playerSpeed);
 
+        // Clamp each axis separately so hitting a side wall still permits motion along it.
         if (Plcar1.getPosition().x < 376)
             Plcar1.setPosition(376, Plcar1.getPosition().y);
         if (Plcar1.getPosition().x > 798)
