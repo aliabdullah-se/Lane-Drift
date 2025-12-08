@@ -466,6 +466,7 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
                 }
             }
         }
+        // Independent key checks allow steering and forward movement in the same frame.
         if (Keyboard::isKeyPressed(Keyboard::Left))
             Plcar1.move(-playerSpeed, 0.f);
         if (Keyboard::isKeyPressed(Keyboard::Right))
