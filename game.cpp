@@ -432,6 +432,7 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
         numscore.setPosition(224, 130);
         numscore.setCharacterSize(20);
         speedupdater(forspeed);
+        // Snapshot difficulty after the update so changes on this frame survive a pause.
         oldspeed = speed;
         oldenemyspeed = enemySpeed;
         oldgap = gap;
