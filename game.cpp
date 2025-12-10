@@ -397,6 +397,7 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
     road1.setTexture(sp1);
     road2.setTexture(sp1);
     window.setVerticalSyncEnabled(true);
+    // Position the two road copies one screen apart so the upper one scrolls into view.
     road1.setPosition(0, 0);
     road2.setPosition(0, -768);
     if (isloaded)
