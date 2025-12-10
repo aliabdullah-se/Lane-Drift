@@ -405,6 +405,8 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
 
     for (int i = 0; i < ENEMY_COUNT; i++)
     {
+        // A resumed car can receive a different texture at its saved position. Only
+        // coordinates are persisted.
         int type = rand() % 4;
         enemies[i].setTexture(enemyTextures[type]);
         enemies[i].setScale(0.20f, 0.20f);
