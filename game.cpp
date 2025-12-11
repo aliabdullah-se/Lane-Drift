@@ -233,6 +233,8 @@ int menu()
             }
         }
 
+        // Derive all colors from one selection so highlighting a new item also clears its
+        // predecessor.
         btnNew.setFillColor(selected == 0 ? hover : normal);
         btnResume.setFillColor(selected == 1 ? hover : normal);
         btnScores.setFillColor(selected == 2 ? hover : normal);
