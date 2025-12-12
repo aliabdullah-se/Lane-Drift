@@ -203,6 +203,8 @@ int menu()
                     selected = 4;
             }
 
+            // A click uses the last hover selection. It does not repeat the hit test at the
+            // press coordinates.
             if (event.type == Event::MouseButtonPressed)
             {
                 if (selected == 0)
