@@ -112,6 +112,8 @@ void runApp()
                     (window.getSize().y - 250) / 2);
                 Text txt("        oops !! looks like\nthere's nothing to resume", font, 24);
                 txt.setPosition(420, 320);
+                // Display the notice over the last menu frame before sleeping so the message
+                // remains visible during the wait.
                 window.draw(box);
                 window.draw(txt);
                 window.display();
