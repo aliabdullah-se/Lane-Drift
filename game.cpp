@@ -82,6 +82,8 @@ void runApp()
             int opt;
             // The loader reads the saved mode before returning a screen choice. Its return
             // codes start at one, unlike gametype.
+            // Read the save outside the replay loop. A restart still works after the loader
+            // consumes the file.
             opt = loader(enemies);
             if (opt == 1)
             {
