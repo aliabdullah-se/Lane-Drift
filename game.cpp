@@ -49,6 +49,7 @@ void runApp()
     int x = -1, temp, flag;
     while (x == -1)
     {
+        // Returning from scores or settings simply starts another iteration of this menu loop.
         flag = menu();
         if (flag == 0)
         {
