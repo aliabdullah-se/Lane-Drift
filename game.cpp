@@ -36,6 +36,7 @@ void runApp()
     bgcar.setLoop(true);
     bgcar.setVolume(100);
 
+    // Sounds retain references to their buffers. Load both before the menus that play them.
     buffer.loadFromFile("assets/sound/click.wav");
     click.setBuffer(buffer);
     buffer1.loadFromFile("assets/sound/crash.wav");
