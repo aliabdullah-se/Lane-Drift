@@ -26,6 +26,8 @@ Music bgmusic, bgcar;
 void runApp()
 {
     intro();
+    // The save layout depends on this count. Both game_save and loader expect four enemy
+    // coordinate pairs.
     const int ENEMY_COUNT = 4;
     Sprite enemies[ENEMY_COUNT];
     bgmusic.openFromFile("assets/sound/bgmusic.mp3");
