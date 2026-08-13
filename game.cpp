@@ -1668,6 +1668,8 @@ int settings()
                 if (btnSoundMinus.getGlobalBounds().contains(mouse))
                 {
                     click.play();
+                    // The engine volume supplies the starting value for all three effects.
+                    // Music has its own independent controls.
                     float newVol = bgcar.getVolume() - 10;
                     if (newVol < 0)
                         newVol = 0;
