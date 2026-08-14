@@ -1652,6 +1652,8 @@ int settings()
                 if (btnMusicMinus.getGlobalBounds().contains(mouse))
                 {
                     click.play();
+                    // A ten-point step can cross the lower bound for a non-multiple of ten.
+                    // Clamp before passing the value to SFML.
                     float newVol = bgmusic.getVolume() - 10;
                     if (newVol < 0)
                         newVol = 0;
