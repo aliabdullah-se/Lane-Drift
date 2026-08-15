@@ -1301,6 +1301,8 @@ int drawGameOver(int score, int clockscore)
     titleText.setOrigin(tRect.left + tRect.width / 2.0f, tRect.top + tRect.height / 2.0f);
     titleText.setPosition(window.getSize().x / 2.0f, 200);
 
+    // Combine the points banked before pauses with the current clock segment to match the
+    // leaderboard calculation.
     Text scoreText("Final Score: " + to_string(score + clockscore), font, 40);
     scoreText.setFillColor(Color::White);
     scoreText.setOutlineColor(Color::Black);
