@@ -1298,6 +1298,8 @@ int drawGameOver(int score, int clockscore)
     titleText.setOutlineColor(Color::Black);
     titleText.setOutlineThickness(3);
     FloatRect tRect = titleText.getLocalBounds();
+    // The glyph bounds can begin away from the text origin. Include those offsets when
+    // aligning the visible title.
     titleText.setOrigin(tRect.left + tRect.width / 2.0f, tRect.top + tRect.height / 2.0f);
     titleText.setPosition(window.getSize().x / 2.0f, 200);
 
