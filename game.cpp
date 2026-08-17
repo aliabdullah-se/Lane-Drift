@@ -1244,6 +1244,8 @@ void game_save(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap
 // The loader consumes the saved slot after reading its fields.
 int loader(Sprite enemies[])
 {
+    // Zero keeps the saved positions. Falling back to one lets the race setup initialize fresh
+    // positions if opening fails.
     isloaded = 0;
     int loadGametype, loadMap;
     float x, y;
