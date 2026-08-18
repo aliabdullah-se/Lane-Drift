@@ -1232,6 +1232,8 @@ void game_save(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap
     {
         gamesave << enemies[i].getPosition().x << " " << enemies[i].getPosition().y << "\n";
     }
+    // The pause screen zeroes the live movement speeds. Save the pre-pause values to resume at
+    // the same difficulty.
     gamesave << oldspeed << "\n";
     gamesave << oldenemyspeed << "\n";
     gamesave << oldgap << "\n";
