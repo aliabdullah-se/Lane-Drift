@@ -1064,6 +1064,8 @@ int scorewindow()
     txtback.setPosition(578, 505);
 
     ifstream fin("highscores.txt");
+    // On a first launch there may be no score file. Keep all five display slots defined until
+    // a run produces scores.
     if (!fin)
     {
         for (int i = 0; i < 5; i++)
