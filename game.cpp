@@ -914,6 +914,8 @@ int maps()
 
             if (event.type == Event::MouseButtonPressed)
             {
+                // These choices are one-based because the saved map field uses 1 and 2 to
+                // select the two road textures.
                 Vector2i mouse = Mouse::getPosition(window);
                 if (btn1.getGlobalBounds().contains(mouse.x, mouse.y))
                 {
