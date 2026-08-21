@@ -841,6 +841,8 @@ int pause(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap, int
                 if (resumeBtn.getGlobalBounds().contains(mouse))
                 {
                     click.play();
+                    // Steering uses its base speed on resume. The road speed, traffic speed
+                    // and spacing come from the paused run.
                     playerSpeed = 5.f;
                     speed = oldspeed;
                     enemySpeed = oldenemyspeed;
