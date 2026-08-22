@@ -730,6 +730,8 @@ int player2(bool flag, Sprite enemies[], const int ENEMY_COUNT)
             ply2Bounds.width -= 10;
             ply2Bounds.height -= 10;
 
+            // The first matching branch returns immediately. If this car hits both players,
+            // the player-one check decides the result.
             if (ply1Bounds.intersects(enemyBounds))
             {
                 crash.play();
