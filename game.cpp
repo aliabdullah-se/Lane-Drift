@@ -662,6 +662,8 @@ int player2(bool flag, Sprite enemies[], const int ENEMY_COUNT)
         if (Keyboard::isKeyPressed(Keyboard::Down))
             Plcar2.move(0.f, playerSpeed);
 
+        // Rewind both cars to their previous positions so input processing order gives neither
+        // car priority on contact.
         if (Plcar1.getGlobalBounds().intersects(Plcar2.getGlobalBounds()))
         {
             Plcar1.setPosition(oldpos1);
