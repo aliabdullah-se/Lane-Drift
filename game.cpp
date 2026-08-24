@@ -513,6 +513,8 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
             FloatRect enemyBounds = enemies[i].getGlobalBounds();
             enemies[i].move(0, enemySpeed);
             // Shrink the tested player rectangle so minor visual overlap is tolerated.
+            // Reducing only width and height leaves the top-left corner fixed and trims the
+            // right and bottom edges.
             playerBounds.width -= 20;
             playerBounds.height -= 20;
 
