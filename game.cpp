@@ -510,6 +510,8 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
         for (int i = 0; i < ENEMY_COUNT; i++)
         {
             FloatRect playerBounds = Plcar1.getGlobalBounds();
+            // This rectangle captures the car before it moves. The intersection below uses
+            // that snapshot for the whole check.
             FloatRect enemyBounds = enemies[i].getGlobalBounds();
             enemies[i].move(0, enemySpeed);
             // Shrink the tested player rectangle so minor visual overlap is tolerated.
