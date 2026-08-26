@@ -409,6 +409,8 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
     Clock forspeed;
 
     startCountdown();
+    // Start both clocks at the green light so the countdown contributes neither points nor a
+    // difficulty step.
     clscore.restart();
     forspeed.restart();
 
