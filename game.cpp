@@ -401,6 +401,8 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
         enemies[i].setTexture(enemyTextures[type]);
         enemies[i].setScale(0.20f, 0.20f);
         FloatRect b = enemies[i].getLocalBounds();
+        // The x coordinate marks the center of the lane while y tracks the top edge of the
+        // car.
         enemies[i].setOrigin(b.width / 2, 0);
         if (isloaded)
             enemies[i].setPosition(500, -500);
