@@ -182,6 +182,8 @@ int menu()
                 Vector2f mouse = window.mapPixelToCoords(
                     Mouse::getPosition(window));
 
+                // A move into the space between buttons must clear the previous highlight even
+                // when no test below succeeds.
                 selected = -1;
                 if (btnNew.getGlobalBounds().contains(mouse))
                     selected = 0;
