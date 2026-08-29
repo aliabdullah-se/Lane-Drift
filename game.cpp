@@ -179,6 +179,8 @@ int menu()
 
             if (event.type == Event::MouseMoved)
             {
+                // Button bounds are in view coordinates. Convert the mouse pixel before
+                // testing it against the sprites.
                 Vector2f mouse = window.mapPixelToCoords(
                     Mouse::getPosition(window));
 
