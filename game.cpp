@@ -78,6 +78,8 @@ void runApp()
         else if (flag == 1)
         {
             int opt;
+            // The loader reads the saved mode before returning a screen choice. Its return
+            // codes start at one, unlike gametype.
             opt = loader(enemies);
             if (opt == 1)
             {
