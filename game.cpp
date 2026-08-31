@@ -56,6 +56,8 @@ void runApp()
             if (temp == 0)
             {
                 gametype = 0;
+                // Choose the map before entering the replay loop so restarting a race keeps
+                // the same road.
                 map_no = maps();
                 int status;
                 do
