@@ -1,7 +1,20 @@
+# Text and local scratch/backup files
+*.txt
+
+# Compiled executables and object files
 *.exe
-*.dll
 *.o
 *.obj
-code.txt
+*.out
+!resource.o
+
+# Build directories and debug symbols
+build/
+*.pdb
+*.ilk
+
+# Editor and OS files
 .vscode/
+.vs/
 Thumbs.db
+Desktop.ini
