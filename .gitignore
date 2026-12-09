@@ -1,1 +1,7 @@
+*.exe
 *.dll
+*.o
+*.obj
+code.txt
+.vscode/
+Thumbs.db
