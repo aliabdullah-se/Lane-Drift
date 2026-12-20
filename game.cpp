@@ -60,6 +60,7 @@ void runApp()
                 int status;
                 do
                 {
+                    // A result of 1 requests another round in the same mode.
                     status = player1(false, enemies);
                 } while (status == 1);
             }
@@ -491,6 +492,7 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
                         }
                     }
                 }
+                // Place the recycled car above the highest remaining car, with a minimum off-screen offset.
                 float spawnY = highestY - gap;
                 if (spawnY > -200.f)
                     spawnY = -200.f;
@@ -505,6 +507,7 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
             FloatRect playerBounds = Plcar1.getGlobalBounds();
             FloatRect enemyBounds = enemies[i].getGlobalBounds();
             enemies[i].move(0, enemySpeed);
+            // Shrink the tested player rectangle so minor visual overlap is tolerated.
             playerBounds.width -= 20;
             playerBounds.height -= 20;
 
