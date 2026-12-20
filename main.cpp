@@ -1,7 +1,6 @@
 #include "game.h"
 
 int main() {
-    
-    runApp(); 
+    runApp();
     return 0;
 }

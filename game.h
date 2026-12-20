@@ -17,6 +17,7 @@ void runApp();
 
 int menu();
 int newgame();
+// Both gameplay functions return 1 when the result screen requests a replay.
 int player1(bool, Sprite enemies[], const int ENEMY_COUNT = 4);
 int player2(bool, Sprite enemies[], const int ENEMY_COUNT = 4);
 int pause(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap, int score = 0);
