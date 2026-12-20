@@ -1209,6 +1209,7 @@ void speedupdater(Clock &speedupdater)
     }
 }
 
+// The game mode determines which player positions and score fields are written.
 void game_save(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap, int score)
 {
     ofstream gamesave;
@@ -1225,11 +1226,13 @@ void game_save(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap
     gamesave << oldspeed << "\n";
     gamesave << oldenemyspeed << "\n";
     gamesave << oldgap << "\n";
+    // Only the solo variant stores a score in the final field.
     if (!gametype)
         gamesave << score;
     gamesave.close();
 }
 
+// The loader consumes the saved slot after reading its fields.
 int loader(Sprite enemies[])
 {
     isloaded = 0;
@@ -1241,6 +1244,7 @@ int loader(Sprite enemies[])
         isloaded = 1;
         return 0;
     }
+    // Read the mode first so the remaining fields can be consumed in their written order.
     save >> loadGametype >> loadMap;
     if (loadMap == 1)
         sp1.loadFromFile("assets/bg/Road1.jpg");
