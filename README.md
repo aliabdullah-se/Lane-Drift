@@ -1,91 +1,44 @@
-# GitHub Repository "About" Section
+# Lane Drift
 
-* **Description:** A fast-paced 2D arcade lane-dodging racing game built in C++ and SFML, featuring dynamic weather, progressive difficulty, custom audio, and persistent high scores.
-* **Topics:** `cpp` `sfml` `2d-game` `arcade-game` `racing-game` `gamedev` `windows` `mingw`
+Lane Drift is a 2D arcade driving game built with C++ and SFML. Dodge traffic on either of two maps, chase a high score in solo mode, or race another player on the same keyboard.
 
----
+## Build on Windows
 
-# 🏎️ Lane Drift
+Use MinGW-w64 and the matching SFML 2.x package. Set the local SDK path before building. [SFML 2.x toolchain downloads](https://www.sfml-dev.org/download/sfml/2.6.2/)
 
-**Lane Drift** is an endless 2D arcade highway-dodging game built from scratch in **C++** using **SFML 2.x**. Weave through oncoming traffic across multi-lane highways, survive dynamic weather shifts, collect boosts, and push your reflexes to set new high scores.
+From the repository root in PowerShell, compile the icon resource, build the game, and include the SFML runtime DLL directory on the current PATH.
 
----
-
-## ✨ Features
-
-* **Responsive Arcade Controls:** Smooth lane-switching and acceleration mechanics tuned for high-speed dodging.
-* **Dynamic Traffic & Difficulty Scaling:** Traffic density, vehicle speeds, and obstacle patterns intensify as your score and distance climb.
-* **Persistent High Scores & Save State:** Automatically tracks top scores (`highscores.txt`) and supports saving/resuming runs (`savedgame.txt`).
-* **Custom Audio & Visuals:** Complete sound effects, background music, custom Windows executable icon (`game.ico`), and stylized 2D sprites/assets.
-* **State-Driven Architecture:** Cleanly separated main menu, active gameplay, pause/save states, and game-over screens.
-
----
-
-## 🛠️ Tech Stack
-
-* **Language:** C++ (C++17)
-* **Multimedia & Graphics Library:** [SFML 2.x](https://www.sfml-dev.org/) (`sfml-graphics`, `sfml-window`, `sfml-audio`, `sfml-system`)
-* **Compiler / Toolchain:** MinGW-w64 (`g++`) on Windows
-
----
-
-## 📂 Project Structure
-
-```text
-Lane-Drift/
-├── assets/             # Sprites, fonts, and audio files
-├── main.cpp            # Application entry point and window/state initialization
-├── game.cpp            # Core game loop, physics, collision detection, and rendering
-├── game.h              # Class definitions, constants, and state declarations
-├── resource.rc         # Windows resource script for executable metadata & icon
-├── resource.o          # Pre-compiled Windows icon resource
-├── game.ico            # Application icon
-├── sfml-*-2.dll        # Required SFML 2.x runtime libraries
-├── openal32.dll        # Required OpenAL audio runtime library
-└── .gitignore          # Excludes local save/score .txt files and build artifacts
+```powershell
+$sfml = 'C:\path\to\SFML'
+New-Item -ItemType Directory -Force build | Out-Null
+windres resource.rc -O coff build/resource.o
+g++ -std=c++17 -I "$sfml\include" main.cpp game.cpp build/resource.o -L "$sfml\lib" -lsfml-graphics -lsfml-window -lsfml-audio -lsfml-system -mwindows -o build/LaneDrift.exe
+$env:PATH = "$sfml\bin;$env:PATH"
+.\build\LaneDrift.exe
 ```
 
----
+Keep the repository root as the working directory so the game can locate its `assets/` folder and local save files.
 
-## 🚀 Getting Started (Build & Run on Windows)
+## Controls
 
-### Prerequisites
-1. **MinGW-w64 (`g++`)** installed and added to your system `PATH`.
-2. **SFML 2.x (GCC/MinGW version)** installed on your machine.
+| Mode | Input |
+| --- | --- |
+| Solo | Arrow keys move the car |
+| Two players | Player 1 uses `W`, `A`, `S`, `D`. Player 2 uses the arrow keys |
+| Active run | `Esc` opens the pause menu |
+| Menus | Click to select a map, mode, or option |
+| Results screen | `R` replays. `Esc` returns to the menu |
 
-### Compilation
-Open Command Prompt (`cmd`) or PowerShell in the repository root directory and compile using `g++`:
+## Scores and saved runs
 
-**If SFML is inside your MinGW `include` and `lib` directories:**
-```cmd
-g++ main.cpp game.cpp resource.o -o LaneDrift.exe -lsfml-graphics -lsfml-window -lsfml-audio -lsfml-system -mwindows
-```
+The game writes its high-score table to `highscores.txt` and uses `savedgame.txt` for an in-progress run. The pause menu saves when returning to the main menu. Loading a saved run consumes that snapshot.
 
-**If SFML is located in a standalone folder (e.g., `C:\SFML`):**
-```cmd
-g++ main.cpp game.cpp resource.o -o LaneDrift.exe -I"C:\SFML\include" -L"C:\SFML\lib" -lsfml-graphics -lsfml-window -lsfml-audio -lsfml-system -mwindows
-```
-*(Omit `-mwindows` if you want to keep the console window open for debug output.)*
+## Project files
 
-### Running the Game
-Run the compiled executable directly from the root directory so it can locate the `assets/` folder and `.dll` files:
-```cmd
-LaneDrift.exe
-```
+- [`main.cpp`](main.cpp) starts the app.
+- [`game.cpp`](game.cpp) contains the screens, game loops, collision checks, and local persistence.
+- [`game.h`](game.h) declares the functions shared with the entry point.
+- [`assets/`](assets/) contains the sprites, maps, fonts, and sound effects.
+- [`resource.rc`](resource.rc) adds the Windows executable icon.
 
----
-
-## 🎮 Controls
-
-| Key | Action |
-| :--- | :--- |
-| **`Left` / `Right` Arrow** or **`A` / `D`** | Switch lanes |
-| **`Up` / `Down` Arrow** or **`W` / `S`** | Adjust speed |
-| **`P`** or **`Esc`** | Pause / Save menu |
-| **`Enter`** | Select menu option / Restart |
-
----
-
-## 📄 License
-
-This project is open-source and available under the [MIT License](LICENSE).
+[MIT License](LICENSE)
