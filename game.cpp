@@ -1495,6 +1495,8 @@ void startCountdown()
                 window.close();
         }
 
+        // Select the label from elapsed time on every frame. A slow frame can
+        // skip a number without extending that number's display interval.
         float time = clock.getElapsedTime().asSeconds();
         if (time < 1.0f)
         {
