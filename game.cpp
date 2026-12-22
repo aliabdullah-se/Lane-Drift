@@ -1261,6 +1261,8 @@ int loader(Sprite enemies[])
         save >> x >> y;
         Plcar2.setPosition(x, y);
     }
+    // Both modes store four coordinate pairs here. Reading a different
+    // number would shift the following speed and spacing fields.
     for (int i = 0; i < 4; i++)
     {
         save >> x >> y;
