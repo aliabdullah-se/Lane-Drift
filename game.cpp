@@ -492,7 +492,8 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
                         }
                     }
                 }
-                // Place the recycled car above the highest remaining car, with a minimum off-screen offset.
+                // Smaller y values sit farther up the road. The cap keeps a new car
+                // above the viewport even when the rest of the traffic is near the bottom.
                 float spawnY = highestY - gap;
                 if (spawnY > -200.f)
                     spawnY = -200.f;
