@@ -446,6 +446,8 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
                 else
                 {
                     bgcar.play();
+                    // The elapsed whole seconds were added to score on entry. Restarting
+                    // here keeps the time spent in the pause menu out of the next segment.
                     clscore.restart();
                 }
             }
