@@ -370,6 +370,8 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
     window.clear();
 
     Texture enemyTextures[4];
+    // A fresh run selects its road texture here. A resumed run already
+    // loaded the saved map before entering the player loop.
     if (isloaded)
         if (map_no == 1)
             sp1.loadFromFile("assets/bg/Road1.jpg");
