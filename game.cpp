@@ -1197,6 +1197,8 @@ void speedupdater(Clock &speedupdater)
     int seconds;
     Time T = speedupdater.getElapsedTime();
     seconds = T.asSeconds();
+    // A long frame triggers one difficulty step. Restarting the clock
+    // discards excess elapsed time instead of applying a burst of increases.
     if (seconds >= 1)
     {
         if (speed <= 12)
