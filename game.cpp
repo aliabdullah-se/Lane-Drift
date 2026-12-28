@@ -1702,6 +1702,8 @@ void resizeBg(Sprite &sprite)
     Vector2u texSize = sprite.getTexture()->getSize();
     Vector2u winSize = window.getSize();
 
+    // Separate axis ratios fill the entire window. A window with a
+    // different aspect ratio stretches the artwork to match.
     float scaleX = float(winSize.x) / texSize.x;
     float scaleY = float(winSize.y) / texSize.y;
 
