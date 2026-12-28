@@ -33,6 +33,15 @@ Keep the repository root as the working directory so the game can locate its `as
 
 The game writes its high-score table to `highscores.txt` and uses `savedgame.txt` for an in-progress run. The pause menu saves when returning to the main menu. Loading a saved run consumes that snapshot.
 
+## Troubleshooting
+
+| Symptom | First check |
+| --- | --- |
+| The compiler cannot find SFML headers | Confirm that `$sfml` points to the directory containing both `include` and `lib`. |
+| The executable reports a missing DLL | Launch from the same PowerShell session where you added the SFML binary directory to PATH. |
+| The menu opens with missing artwork | Launch from the checkout root. The relative paths in [game.cpp](game.cpp) depend on that directory. |
+| Resume is unavailable on a second attempt | Loading consumes the snapshot. Pause and return to the menu to save a new one. |
+
 ## Project files
 
 - [`main.cpp`](main.cpp) starts the app.
