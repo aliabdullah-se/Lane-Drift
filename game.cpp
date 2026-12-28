@@ -1174,6 +1174,8 @@ int highscores(int cscore)
 
         i++;
     }
+    // Descending order puts the cutoff in slot four. A tie leaves the
+    // table intact, while a replacement needs a second sort to find its rank.
     sorter(top5);
     if (Tscore > top5[4])
     {
