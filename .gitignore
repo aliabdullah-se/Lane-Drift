@@ -1,12 +1,14 @@
-# Text and local scratch/backup files
-*.txt
+# Local scores, save slots and generated exports
+/highscores.txt
+/savedgame.txt
+/code.txt
+/Lane-Drift.txt
 
 # Compiled executables and object files
-*.exe
+*.[eE][xX][eE]
 *.o
 *.obj
 *.out
-!resource.o
 
 # Build directories and debug symbols
 build/
@@ -18,3 +20,34 @@ build/
 .vs/
 Thumbs.db
 Desktop.ini
+
+# Local executables and desktop files
+[Dd]esktop.ini
+.DS_Store
+*.lnk
+
+# Editor state and temporary files
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+.idea/workspace.xml
+*.suo
+*.user
+
+# Local builds and compiler output
+/build/
+*.idb
+*.gch
+*.pch
+*.dmp
+*.dll
+*.a
+*.lib
+*.exp
+*.sln.docstates
+tempCodeRunnerFile.cpp
+
+# Project-specific local output
+/output/
