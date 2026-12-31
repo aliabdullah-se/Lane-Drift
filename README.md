@@ -6,6 +6,14 @@ Lane Drift is a 2D arcade driving game built with C++ and SFML. Dodge traffic on
 
 [**Windows build and asset setup**](https://github.com/aliabdullah-se/Lane-Drift/releases/tag/v1.0.0) · Extract the Windows ZIP and copy `assets/` from the tagged source archive beside `LaneDrift.exe`.
 
+## Screenshots
+
+<img src=".github/images/gameplay.jpg" alt="Solo run on the grass map. The yellow player car passes white traffic on a five-lane road with the score shown at top left." width="100%">
+
+| Main menu | Map selection |
+| --- | --- |
+| <img src=".github/images/menu.jpg" alt="Main menu with New Game, Resume, High Scores, Settings and Exit buttons" width="100%"> | <img src=".github/images/maps.jpg" alt="Map screen with a grass map and a desert map" width="100%"> |
+
 ## Build on Windows
 
 Use MinGW-w64 and the matching SFML 2.x package. Set the local SDK path before building. [SFML 2.x toolchain downloads](https://www.sfml-dev.org/download/sfml/2.6.2/)
