@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="142" viewBox="0 0 1000 142" role="img" aria-labelledby="title">
+<title id="title">Two maps · Choose a road  /  Local play · Solo or two players  /  High scores · Top five solo runs</title>
+<rect width="1000" height="142" rx="16" fill="#0e2233"/>
+<path d="M32 1H968" stroke="#ff9c83" stroke-width="2" opacity=".7"/>
+<g transform="translate(34 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#ff9c83" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M8 3L3 21M16 3L21 21M12 4V7M12 11V14M12 18V21" fill="none" stroke="#ff9c83" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Two maps</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Choose a road</text></g>
+<path d="M301 38V104" stroke="#405369"/>
+</g>
+<g transform="translate(362 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#ff9c83" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M2 5H22V19H2ZM6 9H7M11 9H12M16 9H17M6 12H7M11 12H12M16 12H17M8 16H16" fill="none" stroke="#ff9c83" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Local play</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Solo or two players</text></g>
+<path d="M301 38V104" stroke="#405369"/>
+</g>
+<g transform="translate(690 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#ff9c83" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M5 22V3C10 0 15 7 21 3V14C15 18 10 11 5 14" fill="none" stroke="#ff9c83" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">High scores</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Top five solo runs</text></g>
+</g>
+</svg>
