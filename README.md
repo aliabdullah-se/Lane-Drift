@@ -1,6 +1,10 @@
 # Lane Drift
 
+![Two maps · Choose a road  /  Local play · Solo or two players  /  High scores · Top five solo runs](.github/images/guide.svg)
+
 Lane Drift is a 2D arcade driving game built with C++ and SFML. Dodge traffic on either of two maps, chase a high score in solo mode, or race another player on the same keyboard.
+
+[**Windows build and asset setup**](https://github.com/aliabdullah-se/Lane-Drift/releases/tag/v1.0.0) · Extract the Windows ZIP and copy `assets/` from the tagged source archive beside `LaneDrift.exe`.
 
 ## Build on Windows
 
@@ -32,6 +36,14 @@ Keep the repository root as the working directory so the game can locate its `as
 ## Scores and saved runs
 
 The game writes its high-score table to `highscores.txt` and uses `savedgame.txt` for an in-progress run. The pause menu saves when returning to the main menu. Loading a saved run consumes that snapshot.
+
+## A score to beat
+
+If the saved table is `120, 100, 90, 65, 40`, another 40 leaves it alone. A 70 replaces the cutoff and sorts into fourth place. See `highscores` in [game.cpp](game.cpp) for the two sorting passes.
+
+| Player car | Second player |
+| --- | --- |
+| <img src="assets/cars/yellow%20car.png" alt="Yellow car sprite" width="68"> | <img src="assets/cars/blue%20car.png" alt="Blue car sprite" width="68"> |
 
 ## Troubleshooting
 
