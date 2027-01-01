@@ -113,9 +113,7 @@ void runApp()
                 box.setFillColor(Color(20, 20, 20, 230));
                 box.setOutlineColor(Color::White);
                 box.setOutlineThickness(3);
-                box.setPosition(
-                    (window.getSize().x - 400) / 2,
-                    (window.getSize().y - 250) / 2);
+                box.setPosition((window.getSize().x - 400) / 2, (window.getSize().y - 250) / 2);
                 Text txt("        oops !! looks like\nthere's nothing to resume", font, 24);
                 txt.setPosition(420, 320);
                 // Display the notice over the last menu frame before sleeping so the message
@@ -193,8 +191,7 @@ int menu()
             {
                 // Button bounds are in view coordinates. Convert the mouse pixel before
                 // testing it against the sprites.
-                Vector2f mouse = window.mapPixelToCoords(
-                    Mouse::getPosition(window));
+                Vector2f mouse = window.mapPixelToCoords(Mouse::getPosition(window));
 
                 // A move into the space between buttons must clear the previous highlight even
                 // when no test below succeeds.
@@ -316,8 +313,7 @@ int newgame()
 
             if (event.type == Event::MouseMoved)
             {
-                Vector2f mouse = window.mapPixelToCoords(
-                    Mouse::getPosition(window));
+                Vector2f mouse = window.mapPixelToCoords(Mouse::getPosition(window));
 
                 selected = -1;
                 if (btnply1.getGlobalBounds().contains(mouse))
@@ -456,7 +452,8 @@ int player1(bool flag, Sprite enemies[], const int ENEMY_COUNT)
 
         while (window.pollEvent(event))
         {
-            if (event.type == Event::Closed || (event.type == Event::KeyPressed && event.key.code == sf::Keyboard::Escape))
+            if (event.type == Event::Closed ||
+                (event.type == Event::KeyPressed && event.key.code == sf::Keyboard::Escape))
             {
                 bgcar.stop();
                 int temp;
@@ -667,7 +664,8 @@ int player2(bool flag, Sprite enemies[], const int ENEMY_COUNT)
 
         while (window.pollEvent(event))
         {
-            if (event.type == Event::Closed || (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape))
+            if (event.type == Event::Closed ||
+                (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape))
             {
                 bgcar.stop();
                 int x = pause(enemies, oldspeed, oldenemyspeed, oldgap);
@@ -863,9 +861,7 @@ int pause(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap, int
     box.setFillColor(Color(20, 20, 20, 230));
     box.setOutlineColor(Color::White);
     box.setOutlineThickness(3);
-    box.setPosition(
-        (window.getSize().x - 400) / 2,
-        (window.getSize().y - 250) / 2);
+    box.setPosition((window.getSize().x - 400) / 2, (window.getSize().y - 250) / 2);
 
     RectangleShape resumeBtn(sf::Vector2f(300, 60));
     resumeBtn.setPosition(box.getPosition().x + 50, box.getPosition().y + 50);
@@ -886,8 +882,7 @@ int pause(Sprite enemies[], float oldspeed, float oldenemyspeed, int oldgap, int
         Event e;
         while (window.pollEvent(e))
         {
-            if (e.type == Event::MouseButtonPressed &&
-                e.mouseButton.button == Mouse::Left)
+            if (e.type == Event::MouseButtonPressed && e.mouseButton.button == Mouse::Left)
             {
                 Vector2f mouse(Mouse::getPosition(window));
                 if (resumeBtn.getGlobalBounds().contains(mouse))
@@ -948,9 +943,8 @@ int maps()
     btn2Tex.loadFromFile("assets/bg/Road2.jpg");
 
     Sprite background(bgTex);
-    background.setScale(
-        window.getSize().x / (float)bgTex.getSize().x,
-        window.getSize().y / (float)bgTex.getSize().y);
+    background.setScale(window.getSize().x / (float)bgTex.getSize().x,
+                        window.getSize().y / (float)bgTex.getSize().y);
 
     RectangleShape btn1(Vector2f(260, 200));
     RectangleShape btn2(Vector2f(260, 200));
@@ -988,8 +982,12 @@ int maps()
         }
 
         Vector2i mouse = Mouse::getPosition(window);
-        btn1.setFillColor(btn1.getGlobalBounds().contains(mouse.x, mouse.y) ? Color(180, 180, 180) : Color::White);
-        btn2.setFillColor(btn2.getGlobalBounds().contains(mouse.x, mouse.y) ? Color(180, 180, 180) : Color::White);
+        btn1.setFillColor(btn1.getGlobalBounds().contains(mouse.x, mouse.y)
+                              ? Color(180, 180, 180)
+                              : Color::White);
+        btn2.setFillColor(btn2.getGlobalBounds().contains(mouse.x, mouse.y)
+                              ? Color(180, 180, 180)
+                              : Color::White);
         // normal and hover colours (global variables) were not looking good here
 
         window.clear();
@@ -1018,9 +1016,8 @@ void Loading()
 
     Text lText("Loading...", font, 30);
     lText.setFillColor(Color::White);
-    lText.setPosition(
-        window.getSize().x / 2.f - lText.getLocalBounds().width / 2.f,
-        window.getSize().y - 90);
+    lText.setPosition(window.getSize().x / 2.f - lText.getLocalBounds().width / 2.f,
+                      window.getSize().y - 90);
 
     RectangleShape barBg(Vector2f(400.f, 20.f));
     barBg.setFillColor(Color(50, 50, 50, 180));
@@ -1114,9 +1111,7 @@ int scorewindow()
     box.setFillColor(Color(20, 20, 20, 230));
     box.setOutlineColor(Color::White);
     box.setOutlineThickness(3);
-    box.setPosition(
-        (window.getSize().x - 400) / 2,
-        (window.getSize().y - 250) / 2);
+    box.setPosition((window.getSize().x - 400) / 2, (window.getSize().y - 250) / 2);
 
     RectangleShape btnback(sf::Vector2f(200, 50));
     btnback.setPosition(510, 495);
@@ -1157,18 +1152,15 @@ int scorewindow()
     Text text[5];
     Text numbers("1.\n2.\n3.\n4.\n5.", font, 30);
     numbers.setFillColor(Color::White);
-    numbers.setPosition(
-        (window.getSize().x - 700),
-        (window.getSize().y - 452));
+    numbers.setPosition((window.getSize().x - 700), (window.getSize().y - 452));
     for (int i = 0; i < 5; i++)
     {
         text[i].setFont(font);
         text[i].setCharacterSize(32);
         text[i].setFillColor(Color::White);
         text[i].setString(to_string(scores[i]));
-        text[i].setPosition(
-            (window.getSize().x - 160) / 2 + 50,
-            (window.getSize().y - 250) / 2 + 30 + i * 40);
+        text[i].setPosition((window.getSize().x - 160) / 2 + 50,
+                            (window.getSize().y - 250) / 2 + 30 + i * 40);
     }
     int selected = -1;
     while (window.isOpen())
@@ -1435,7 +1427,8 @@ int drawGameOver(int score, int clockscore)
             else
                 btnMenu.setFillColor(normal);
 
-            if (event.type == Event::MouseButtonPressed && event.mouseButton.button == Mouse::Left)
+            if (event.type == Event::MouseButtonPressed &&
+                event.mouseButton.button == Mouse::Left)
             {
                 if (btnRestart.getGlobalBounds().contains(mousePos))
                 {
@@ -1533,7 +1526,8 @@ int drawWinner(int playerNum)
             else
                 btnMenu.setFillColor(normal);
 
-            if (event.type == Event::MouseButtonPressed && event.mouseButton.button == Mouse::Left)
+            if (event.type == Event::MouseButtonPressed &&
+                event.mouseButton.button == Mouse::Left)
             {
                 if (btnRematch.getGlobalBounds().contains(mousePos))
                 {
@@ -1664,7 +1658,8 @@ int settings()
     btnMusicPlus.setFillColor(normal);
 
     Text txtMinus1("-", font, 30);
-    txtMinus1.setPosition(btnMusicMinus.getPosition().x + 13, btnMusicMinus.getPosition().y - 2);
+    txtMinus1.setPosition(btnMusicMinus.getPosition().x + 13,
+                          btnMusicMinus.getPosition().y - 2);
     Text txtPlus1("+", font, 30);
     txtPlus1.setPosition(btnMusicPlus.getPosition().x + 10, btnMusicPlus.getPosition().y - 2);
 
@@ -1687,7 +1682,8 @@ int settings()
     btnSoundPlus.setFillColor(normal);
 
     Text txtMinus2("-", font, 30);
-    txtMinus2.setPosition(btnSoundMinus.getPosition().x + 13, btnSoundMinus.getPosition().y - 2);
+    txtMinus2.setPosition(btnSoundMinus.getPosition().x + 13,
+                          btnSoundMinus.getPosition().y - 2);
     Text txtPlus2("+", font, 30);
     txtPlus2.setPosition(btnSoundPlus.getPosition().x + 10, btnSoundPlus.getPosition().y - 2);
     Text txtBack("BACK", font, 24);
@@ -1732,7 +1728,8 @@ int settings()
             else
                 btnSoundPlus.setFillColor(normal);
 
-            if (event.type == Event::MouseButtonPressed && event.mouseButton.button == Mouse::Left)
+            if (event.type == Event::MouseButtonPressed &&
+                event.mouseButton.button == Mouse::Left)
             {
                 if (btnBack.getGlobalBounds().contains(mouse))
                 {
